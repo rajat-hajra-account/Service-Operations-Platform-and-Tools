@@ -1,0 +1,311 @@
+{
+  "info": {
+    "_postman_id": "d4e45ce5-1b4a-4c8f-a2d9-004955f4c050",
+    "name": "mafgs-tem-api-collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50477180",
+    "_collection_link": "https://go.postman.co/collection/50477180-d4e45ce5-1b4a-4c8f-a2d9-004955f4c050?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "sam-tem-oauth-refresh-token-gen",
+      "request": {
+        "auth": {
+          "type": "oauth2",
+          "oauth2": [
+            {
+              "key": "clientId",
+              "value": "{{auth_secret_15ls}}",
+              "type": "string"
+            },
+            {
+              "key": "accessTokenUrl",
+              "value": "https://majidalfuttaimglobalsoluti.myfreshworks.com/org/oauth/v2/token",
+              "type": "string"
+            },
+            {
+              "key": "authUrl",
+              "value": "https://majidalfuttaimglobalsoluti.myfreshworks.com/org/oauth/v2/authorize",
+              "type": "string"
+            },
+            {
+              "key": "tokenName",
+              "value": "SAM-TECHM-ORCH",
+              "type": "string"
+            },
+            {
+              "key": "addTokenTo",
+              "value": "header",
+              "type": "string"
+            },
+            {
+              "key": "refreshTokenUrl",
+              "value": "https://majidalfuttaimglobalsoluti.myfreshworks.com/org/oauth/v2/token",
+              "type": "string"
+            },
+            {
+              "key": "clientSecret",
+              "value": "{{auth_secret_0fw7}}",
+              "type": "string"
+            },
+            {
+              "key": "scope",
+              "value": "freshservice.tickets.create freshservice.tickets.edit freshservice.tickets.view",
+              "type": "string"
+            },
+            {
+              "key": "state",
+              "value": "Open",
+              "type": "string"
+            },
+            {
+              "key": "client_authentication",
+              "value": "header",
+              "type": "string"
+            },
+            {
+              "key": "redirect_uri",
+              "value": "https://Oauth.freshdev.io/auth/callback",
+              "type": "string"
+            },
+            {
+              "key": "useBrowser",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "sam-tem-oauth-bearer-token-gen",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "fw_ext_1013070941653221616",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "2PXuzN1CsgI0UN68dmhAM01UQMFmWBIw",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "refresh_token"
+            },
+            {
+              "key": "refresh_token",
+              "value": "5Sack_KodBSQXkgpWDQAr7gvqXsI34qsdoKNWzPYNaAc7uOXVBWY_SuOIplarDRHGJP1R7yyJRdz9OMG9YxZJeyZcXH2tSbFCkx-U-WUoracjqG7LTe8CnXKrHcfhVgE"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://majidalfuttaimglobalsoluti.myfreshworks.com/org/oauth/v2/token",
+          "protocol": "https",
+          "host": [
+            "majidalfuttaimglobalsoluti",
+            "myfreshworks",
+            "com"
+          ],
+          "path": [
+            "org",
+            "oauth",
+            "v2",
+            "token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "sam-tem-create-req-prod",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "fwoauth_eyJraWQiOiI3NTg3MDE2OTkyMTQ4NTc2OTYiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiI5MjU5NzQ5NTQ2ODA2NjE5NzciLCJpc3MiOiJodHRwczovL21hamlkYWxmdXR0YWltZ2xvYmFsc29sdXRpLm15ZnJlc2h3b3Jrcy5jb20iLCJhdWQiOiJmd19leHRfMTAxMzA3MDk0MTY1MzIyMTYxNiIsIm9yZ2FuaXNhdGlvbl9pZCI6IjY4NTgzMzQ1MDU0NjU3NDc4MCIsIm5iZiI6MTc4NzgzNjUxNiwiYWNjb3VudF9pZCI6IjY4NTgzMzQ1MDk3ODU4ODA5NyIsInNjb3BlIjpbImZyZXNoc2VydmljZS50aWNrZXRzLmVkaXQiLCJmcmVzaHNlcnZpY2UudGlja2V0cy52aWV3IiwiZnJlc2hzZXJ2aWNlLnRpY2tldHMuY3JlYXRlIl0sImJ1bmRsZV9pZCI6IjY4NTgzMzQ2ODgxNDg2NDczNCIsIm9yZ2FuaXNhdGlvbl9kb21haW4iOiJtYWppZGFsZnV0dGFpbWdsb2JhbHNvbHV0aS5teWZyZXNod29ya3MuY29tIiwiZXhwIjoxNzg3ODM4MzE2LCJyZWdpb24iOiJFVSIsImlhdCI6MTc4NzgzNjUxNiwidXNlciI6InNhbS5hZG1pbkBtYWYuYWUiLCJhcHBfaWQiOiIxMDEzMDcwOTQxNjUzMjIxNjE1IiwiZXh0X29hdXRoIjp0cnVlfQ.QoWRAqMSqx4PsOPo_bBNIJyK5m6zum6He1VBqidtGWeeTwJRcqtNSMZ4fs_c-zUXuFQlN9eUh0xeACYDfNf8SkVRtgi3VtUPXZg4RMCnR7-2cZEjJYJuaw3mRxJ-V2gDEcWzlWvpD9SemSc0oR_Ge2iRe0_rZ9UVjTqom1Vv98xB-gCobdoXpW5N9hy4T0kexeywU9d2Fnj73vC5QiwHkeAqVdak65MnLfO1Cejk3kHegO9opxd7jcPi_7aiLrPys5DsZJFgWrtaAu1UbmJfwzHSC47RkenirBGVoEnswIzngjc_RIZZ1xWy6r5DEfxns8l12EVvIeuDVLw_mAJEGA",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"rajat.hajra@maf.ae\",\r\n  \r\n            \"custom_fields\": {\r\n                \"untitled\": \"Cancel SIM\",\r\n                \"description\": \"Test \\nTest\\nTest\",\r\n                \"monthly_saving_amount\": \"10000.0\",\r\n                \"phone_number\": 9876543210\r\n            }\r\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://majidalfuttaim.freshservice.com/api/v2/service_catalog/items/743/place_request?bypass_mandatory=true",
+          "protocol": "https",
+          "host": [
+            "majidalfuttaim",
+            "freshservice",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "service_catalog",
+            "items",
+            "743",
+            "place_request"
+          ],
+          "query": [
+            {
+              "key": "bypass_mandatory",
+              "value": "true"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "sam-tem-create-req-non-prod",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "XkdWWveDOTKrG3hVqCfB",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "x",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"rajat.hajra@maf.ae\",\r\n  \r\n            \"custom_fields\": {\r\n                \"untitled\": \"Cancel SIM\",\r\n                \"description\": \"Test \\nTest\\nTest\",\r\n                \"monthly_saving_amount\": \"10000.0\",\r\n                \"phone_number\": 9876543210\r\n            }\r\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://majidalfuttaim-maf-sandbox.freshservice.com/api/v2/service_catalog/items/712/place_request?bypass_mandatory=true",
+          "protocol": "https",
+          "host": [
+            "majidalfuttaim-maf-sandbox",
+            "freshservice",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "service_catalog",
+            "items",
+            "712",
+            "place_request"
+          ],
+          "query": [
+            {
+              "key": "bypass_mandatory",
+              "value": "true"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "sam-tem-create-req-non-prod Copy",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "XkdWWveDOTKrG3hVqCfB",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "x",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"rajat.hajra@maf.ae\",\r\n  \r\n            \"custom_fields\": {\r\n                \"untitled\": \"Cancel SIM\",\r\n                \"description\": \"Test \\nTest\\nTest\",\r\n                \"monthly_saving_amount\": \"10000.0\",\r\n                \"phone_number\": 9876543210\r\n            }\r\n  }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://majidalfuttaim-maf-sandbox.freshservice.com/api/v2/service_catalog/items/712/place_request?bypass_mandatory=true",
+          "protocol": "https",
+          "host": [
+            "majidalfuttaim-maf-sandbox",
+            "freshservice",
+            "com"
+          ],
+          "path": [
+            "api",
+            "v2",
+            "service_catalog",
+            "items",
+            "712",
+            "place_request"
+          ],
+          "query": [
+            {
+              "key": "bypass_mandatory",
+              "value": "true"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "auth_secret_0fw7"
+    },
+    {
+      "key": "auth_secret_15ls"
+    }
+  ]
+}
